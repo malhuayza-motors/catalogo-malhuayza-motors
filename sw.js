@@ -2,7 +2,7 @@
    - La página: primero intenta la red (máx. 4 s) y, si no hay, usa la copia guardada.
    - Logo, fuentes y fotos de Drive: se guardan al verlas y se reutilizan.
    - Precios: no pasan por aquí; la página guarda la última lista en el celular. */
-const VERSION = "mm-v1";
+const VERSION = "mm-v2";
 const PAGE = VERSION + "-page", ASSETS = VERSION + "-assets", PHOTOS = VERSION + "-photos";
 const MAX_PHOTOS = 150;
 
