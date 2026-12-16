@@ -595,11 +595,65 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
   .bar,.tabbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
   .card,.search,.btn-filter,.filters,.store,.plan{border-color:var(--ink)}
 }
+
+/* ================= PORTADA (dos capas: fondo + moto) =================
+   Todo lo que se ve aquí se edita en la pestaña "Portada" del Sheet "Catálogo Vendedores".
+   Mientras cargan las imágenes se ve el rojo de marca; si no hay imágenes, queda como banner de campaña. */
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(120% 90% at 78% 72%,#c3161c 0,#6d0c10 48%,#1a0c0d 100%);
+  height:clamp(320px,50svh,440px)}
+.hero-bg{position:absolute;inset:-14px;z-index:-2;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s ease}
+.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,10,12,.62) 0,rgba(10,10,12,.18) 46%,rgba(10,10,12,0) 62%,rgba(10,10,12,.5) 100%)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:18px;padding-bottom:20px}
+.hero-txt{max-width:30rem}
+.hero-kick{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffd2d3}
+.hero-kick:empty{display:none}
+.hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,11.5vw,86px);line-height:.88;margin:0;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-sub{margin:8px 0 0;font-size:15px;line-height:1.35;max-width:24rem;color:rgba(255,255,255,.9);text-wrap:pretty}
+.hero-sub:empty{display:none}
+.hero-price{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.hero-price b{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.hero-price b .cur{font-size:.55em;margin-right:2px}
+.hero-price small{font-size:13px;font-weight:600;color:rgba(255,255,255,.86)}
+.hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:52%}
+.hero-go{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);transition:transform 140ms ease-out}
+.hero-more{min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero-go:active,.hero-more:active{transform:scale(.97)}
+.hero-moto{position:absolute;z-index:1;right:-5%;bottom:16px;height:52%;max-width:72%;pointer-events:none;will-change:transform;display:flex;justify-content:flex-end}
+.hero-float{height:100%}
+.hero-float{animation:heroIn .7s cubic-bezier(.22,1,.36,1) both}
+.hero-moto img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:right bottom;opacity:0;transition:opacity .5s ease;filter:drop-shadow(0 22px 18px rgba(0,0,0,.5))}
+.hero img.ok{opacity:1}
+.hero-flag{position:absolute;left:0;right:0;bottom:0;z-index:3;height:8px}
+/* En celular la moto "flota" muy suave (y en Android también sigue la inclinación del teléfono) */
+@media (hover:none){ .hero-float{animation:heroIn .7s cubic-bezier(.22,1,.36,1) both,heroFloat 6s ease-in-out .7s infinite} }
+.hero.off .hero-float{animation-play-state:paused}
+@keyframes heroIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (min-width:760px){
+  .hero{height:clamp(380px,60vh,580px)}
+  .hero-shade{background:linear-gradient(90deg,rgba(10,10,12,.7) 0,rgba(10,10,12,.35) 38%,rgba(10,10,12,0) 62%)}
+  .hero-in{justify-content:center;gap:22px;padding-top:28px;padding-bottom:36px}
+  .hero-txt{max-width:44%}
+  .hero-cta{max-width:none;flex-direction:row;align-items:center;gap:14px}
+  .hero-moto{right:4%;bottom:7%;height:84%;max-width:54%}
+  .hero-sub{font-size:17px}
+}
+
+/* ================= APARICIÓN AL BAJAR =================
+   Solo se activa si el JavaScript cargó bien (clase rv-on en <html>); si algo falla, todo se ve normal.
+   Cada bloque aparece una sola vez; lo que ya está en pantalla al cargar se muestra sin animación. */
+.rv-on .rv{opacity:0;transform:translateY(18px)}
+.rv-on .rv.in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.22,1,.36,1) var(--rv-d,0ms),transform .5s cubic-bezier(.22,1,.36,1) var(--rv-d,0ms)}
 @media (prefers-reduced-motion: reduce){
   *{scroll-behavior:auto!important;animation:none!important}
   .wa:active,.ghost:active,.primary:active,.btn-filter:active,.seg button:active,.reset:active,.close:active,.type-tile:active,.brand-tile:active,.fav:active,.tab:active,.af:active,.tray button:active,.wa-item:active,.feat-card:active,.card:has(.card-img:active),.store:active{transform:none}
   .filters{transform:none!important}
   .why-item{opacity:1;transform:none;transition:none}
+  .rv-on .rv{opacity:1;transform:none;transition:none}
+  .hero-moto,.hero-bg{transform:none!important}
   .gal-btn.next{animation:none!important}
   .toast{transition:opacity 150ms ease}
 }
@@ -624,6 +678,27 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <main id="main">
 <section class="view" id="v-catalogo" aria-labelledby="t-catalogo">
   <h1 class="sr" id="t-catalogo">Catálogo</h1>
+  <!-- ============ PORTADA ============
+       No se edita aquí: los textos, el modelo y las imágenes salen de la pestaña "Portada" del Sheet
+       "Catálogo Vendedores" (y las imágenes, de la carpeta PortadaMalhuayza de Drive). -->
+  <div class="hero" id="hero" hidden>
+    <div class="hero-bg" id="heroBg" aria-hidden="true"><picture><source id="heroBgPc" media="(min-width:760px)"><img id="heroBgImg" alt="" decoding="async" fetchpriority="high"></picture></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="hero-kick" id="heroKick"></p>
+        <h2 class="hero-title" id="heroTitle"></h2>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-price" id="heroPrice" hidden></div>
+      </div>
+      <div class="hero-cta">
+        <button class="hero-go" id="heroGo" type="button">Lo quiero</button>
+        <button class="hero-more" id="heroMore" type="button" hidden>Ver ficha y colores</button>
+      </div>
+    </div>
+    <div class="hero-moto" id="heroMoto"><div class="hero-float"><img id="heroMotoImg" alt="" decoding="async"></div></div>
+    <div class="checker hero-flag" aria-hidden="true"></div>
+  </div>
   <div class="feat" id="feat" hidden>
     <div class="wrap">
       <div class="feat-head"><div>
@@ -1103,7 +1178,7 @@ function makeItem(o,i){
 }
 const FALLBACK = RAW.map(([brand,model,type,cc,colors,stock,price,note,last])=>({brand,model,type,cc,colors,stock,price,note,last,sedes:""}));
 let DATA = [], BY_KEY = {};
-let LOGOS = {}, LOCALS = {};   // IDs de Drive: logo por marca y fotos por sede (carpetas LOGOS y FACHADA)
+let LOGOS = {}, LOCALS = {}, HERO = null;   // HERO: datos de la portada (pestaña Portada)   // IDs de Drive: logo por marca y fotos por sede (carpetas LOGOS y FACHADA)
 function setData(list){
   DATA = list.filter(o=>o.brand&&o.model&&o.price>0).map(makeItem);
   BY_KEY = Object.fromEntries(DATA.map(d=>[d.key,d]));
@@ -1149,6 +1224,9 @@ function fromSheet(text){
     if(ln&&li) locals[slug(ln)]=li.split(/[\s,]+/).filter(Boolean);
   });
   LOGOS=logos; LOCALS=locals;
+  /* Portada: columnas "Portada campo" y "Portada valor" de la pestaña Web (vienen de la pestaña Portada) */
+  const iPC=col("portada campo"), iPV=col("portada valor");
+  if(iPC>=0&&iPV>=0){ const h={}; rows.slice(1).forEach(r=>{ const k=norm((r[iPC]||"").trim()).replace(/[\s-]+/g,"_"); if(k) h[k]=(r[iPV]||"").trim(); }); HERO=h; }
   return rows.slice(1).map(r=>{
     return {brand:g(r,"brand").toUpperCase(),model:g(r,"model"),type:g(r,"type"),cc:g(r,"cc"),colors:g(r,"colors"),
       stock: toNum(g(r,"stock")), camino: toNum(g(r,"camino")), price:toNum(g(r,"price")), note:g(r,"note"), last:g(r,"last"), sedes:g(r,"sedes"),
@@ -1156,7 +1234,7 @@ function fromSheet(text){
   });
 }
 setData(store0().get("mm-data",null)||FALLBACK);
-{ const x=store0().get("mm-extra",null); if(x){ LOGOS=x.logos||{}; LOCALS=x.locals||{}; } }
+{ const x=store0().get("mm-extra",null); if(x){ LOGOS=x.logos||{}; LOCALS=x.locals||{}; HERO=x.hero||null; } }
 function store0(){ return {get(k,d){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;} }}; }
 
 const fmt = n => "S/ " + Math.round(n).toLocaleString("es-PE");
@@ -2061,7 +2139,7 @@ function syncUrl(){
 }
 /* Lee la dirección y aplica los filtros (los nombres se comparan sin tildes ni mayúsculas) */
 function applyQuery(search){
-  const p=new URLSearchParams(search); if(![...p.keys()].length) return false;
+  const p=new URLSearchParams(search); p.delete("portada"); if(![...p.keys()].length) return false;   // "portada" solo sirve para probar la portada
   const list=k=>(p.get(k)||"").split(",").map(x=>x.trim()).filter(Boolean);
   const pick=(k,all)=>{ const w=list(k).map(slug); return all.filter(v=>w.includes(slug(v))); };
   S.types=new Set(pick("tipo",[...new Set(DATA.map(d=>d.type))]));
@@ -2282,9 +2360,9 @@ async function loadSheet(){
     if(list.length<5) throw new Error("pocos datos");
     setData(list);
     store.set("mm-data",list);
-    store.set("mm-extra",{logos:LOGOS,locals:LOCALS});
+    store.set("mm-extra",{logos:LOGOS,locals:LOCALS,hero:HERO});
     store.set("mm-when",Date.now());
-    rebuildControls(); buildStores(); refreshMoto();
+    rebuildControls(); buildStores(); buildHero(); refreshMoto();
     if(location.hash.startsWith("#moto-")&&!$("modal").classList.contains("open")) route();   // enlace a un modelo que no estaba en la copia guardada
     $("updated").textContent = "Precios y stock actualizados: "+fmtWhen(Date.now());
     $("stale").hidden=true;
@@ -2306,6 +2384,114 @@ function showStale(){
 { const w=store.get("mm-when",0); if(w) $("updated").textContent="Precios y stock actualizados: "+fmtWhen(w); }
 window.addEventListener("offline",showStale);
 window.addEventListener("online",()=>{ $("stale").hidden=true; loadSheet(); });
+
+/* ================= PORTADA ================= */
+/* Prueba local: ?portada=prueba usa las imágenes de la carpeta "prueba" del repositorio */
+const HERO_TEST = /[?&]portada=prueba\b/.test(location.search) ? {activo:"sí",titulo:"X-Cross 300",subtitulo:"Fuerza para el campo y la trocha. Con TIVE, placa y 1 año de garantía incluidos.",
+  marca:"JCH",modelo:"X-CROSS 300",precio:"auto",cuota_desde:"auto",texto_boton:"Lo quiero",mensaje_whatsapp:"",
+  imagen_fondo_pc:"prueba/fondo-pc.webp",imagen_fondo_movil:"prueba/fondo-movil.webp",imagen_moto:"prueba/moto.webp"} : null;
+/* Acepta un ID de Drive, un enlace de Drive, un enlace https o una ruta del repositorio */
+function heroSrc(v,w){
+  v=String(v||"").trim(); if(!v) return "";
+  const m=/\/d\/([\w-]{20,})/.exec(v)||/[?&]id=([\w-]{20,})/.exec(v);
+  const id=m?m[1]:/^[\w-]{25,}$/.test(v)?v:"";
+  return id ? imgSrc(id,w) : v;
+}
+function heroImg(img,src){
+  img.classList.remove("ok");
+  if(!src){ img.removeAttribute("src"); return; }
+  img.onload=()=>img.classList.add("ok");
+  img.onerror=()=>{ const m=/googleusercontent\.com\/d\/([^=]+)=w(\d+)/.exec(img.src);
+    if(m&&!img.dataset.alt){ img.dataset.alt=1; img.src=imgAlt(decodeURIComponent(m[1]),m[2]); } else img.removeAttribute("src"); };
+  delete img.dataset.alt; img.src=src;
+}
+const yes = v => /^(s[ií]|si|x|1|true|verdadero|activo)$/i.test(String(v||"").trim());
+const heroNum = v => parseInt(String(v||"").replace(/[.,]\d{1,2}$/,"").replace(/\D/g,""),10)||0;   // "15,900" o "15900" → 15900
+const money = v => { const n=heroNum(v); return n>0?fmtP(n):esc(v); };
+let HERO_ITEM=null;
+function buildHero(){
+  const h=HERO_TEST||HERO, el=$("hero");
+  if(!h||!yes(h.activo)||!(h.titulo||h.imagen_moto||h.imagen_fondo_pc||h.imagen_fondo_movil)){ el.hidden=true; return; }
+  HERO_ITEM = h.modelo ? DATA.find(d=>norm(d.model)===norm(h.modelo)&&(!h.marca||norm(d.brand)===norm(h.marca)))||null : null;
+  const d=HERO_ITEM;
+  $("heroKick").textContent = h.marca||"";
+  $("heroTitle").textContent = h.titulo || [h.marca,h.modelo].filter(Boolean).join(" ");
+  $("heroSub").textContent = h.subtitulo||"";
+  /* precio y cuota: vacío = se oculta; "auto" = se toma del catálogo */
+  const auto=v=>/^auto/i.test(v||"");
+  const price = auto(h.precio) ? (d?fmtP(d.price):"") : h.precio ? money(h.precio) : "";
+  const fee = auto(h.cuota_desde) ? (d?fmt(Math.round(weeklyFrom(d.price))):"") : h.cuota_desde ? (heroNum(h.cuota_desde)>0?fmt(heroNum(h.cuota_desde)):esc(h.cuota_desde)) : "";
+  $("heroPrice").innerHTML = (price?`<b>${price}</b>`:"") + (fee?`<small>Cuota semanal desde ${fee}*</small>`:"");
+  $("heroPrice").hidden = !(price||fee);
+  $("heroGo").textContent = h.texto_boton||"Lo quiero";
+  $("heroMore").hidden = !d;
+  const pc=h.imagen_fondo_pc||h.imagen_fondo_movil, mo=h.imagen_fondo_movil||h.imagen_fondo_pc;
+  $("heroBgPc").srcset = heroSrc(pc,1920);
+  heroImg($("heroBgImg"), heroSrc(mo,1000));
+  heroImg($("heroMotoImg"), heroSrc(h.imagen_moto,1200));
+  $("heroMotoImg").alt = d ? `${d.brand} ${d.model}` : [h.marca,h.modelo].filter(Boolean).join(" ");
+  $("heroMoto").hidden = !h.imagen_moto;
+  el.hidden=false;
+}
+$("heroGo").addEventListener("click",e=>{
+  const h=HERO_TEST||HERO||{}, d=HERO_ITEM;
+  const name=[h.marca,h.modelo].filter(Boolean).join(" ") || h.titulo || "";
+  const msg = h.mensaje_whatsapp || (d ? msgMoto(d) : `Hola Malhuayza Motors, vi en el catálogo ${name?"la "+name:"su portada"}. ¿Me pueden dar más información?`);
+  track("portada_lo_quiero",{modelo:name});
+  openSheet(contactSheet(msg,name||"Portada"),e.currentTarget);
+});
+$("heroMore").addEventListener("click",e=>{ const d=HERO_ITEM; if(!d) return; track("ver_moto",{modelo:d.brand+" "+d.model,tipo:d.type,origen:"Portada"}); openSheet(motoSheet(d),e.currentTarget); });
+buildHero();
+
+/* Movimiento de la moto: con el mouse en computadora; en Android, con la inclinación del teléfono.
+   En iPhone no se pide permiso del sensor (solo queda el flotado suave). Con "reducir movimiento", quieta. */
+(()=>{
+  const hero=$("hero"), bg=$("heroBg"), moto=$("heroMoto"), RM=matchMedia("(prefers-reduced-motion: reduce)");
+  let tx=0,ty=0,cx=0,cy=0,raf=0,seen=true,g0=null,b0=null;
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  function frame(){
+    cx+=(tx-cx)*.09; cy+=(ty-cy)*.09;
+    bg.style.transform=`translate3d(${(-cx*10).toFixed(2)}px,${(-cy*7).toFixed(2)}px,0)`;
+    moto.style.transform=`translate3d(${(cx*20).toFixed(2)}px,${(cy*10).toFixed(2)}px,0)`;
+    raf = Math.abs(tx-cx)+Math.abs(ty-cy)>.002 ? requestAnimationFrame(frame) : 0;
+  }
+  function aim(x,y){ if(RM.matches||!seen||hero.hidden) return; tx=clamp(x); ty=clamp(y); if(!raf) raf=requestAnimationFrame(frame); }
+  hero.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; const r=hero.getBoundingClientRect(); aim((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1); });
+  hero.addEventListener("pointerleave",()=>aim(0,0));
+  const tilt=e=>{ if(e.gamma==null||e.beta==null) return; if(g0==null){g0=e.gamma;b0=e.beta;} aim((e.gamma-g0)/18,(e.beta-b0)/24); };
+  const canTilt = typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission!=="function" && matchMedia("(hover:none)").matches;
+  const setTilt=on=>{ if(!canTilt) return; on&&!RM.matches ? addEventListener("deviceorientation",tilt) : removeEventListener("deviceorientation",tilt); if(!on) g0=null; };
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; hero.classList.toggle("off",!seen); setTilt(seen); },{threshold:0}).observe(hero);
+  else setTilt(true);
+  RM.addEventListener&&RM.addEventListener("change",()=>{ tx=ty=cx=cy=0; bg.style.transform=moto.style.transform=""; setTilt(seen); });
+})();
+
+/* ================= APARICIÓN AL BAJAR ================= */
+(()=>{
+  if(!("IntersectionObserver" in window)||!("MutationObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SEL="#feat .wrap,.view .block,.summary,.grid-note,#why .section-title,#why .section-sub,.card,.store,.plan";
+  const done=new WeakSet();
+  const io=new IntersectionObserver(es=>{
+    const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
+    vis.forEach((e,i)=>{ const el=e.target; io.unobserve(el); el.style.setProperty("--rv-d",Math.min(i,5)*50+"ms"); el.classList.add("in"); });
+  },{rootMargin:"0px 0px -24px 0px",threshold:0});
+  const finish=e=>{ const el=e.target; if(!el.classList.contains("in")||!el.classList.contains("rv")||e.propertyName!=="transform") return; el.classList.remove("rv","in"); el.style.removeProperty("--rv-d"); };
+  document.addEventListener("transitionend",finish);
+  function scan(){
+    document.querySelectorAll(SEL).forEach(el=>{
+      if(done.has(el)) return; done.add(el);
+      if(el.classList.contains("card")&&TOUCHED) return;            // al filtrar o buscar: sin animación
+      const r=el.getBoundingClientRect();
+      if(r.height&&r.top<innerHeight&&r.bottom>0) return;             // ya está en pantalla: se muestra tal cual
+      el.classList.add("rv"); io.observe(el);
+    });
+  }
+  let t=0; new MutationObserver(()=>{ if(!t) t=requestAnimationFrame(()=>{ t=0; scan(); }); }).observe($("main"),{childList:true,subtree:true});
+  document.documentElement.classList.add("rv-on");
+  scan();
+  /* Respaldo: si algo fallara, nada se queda invisible */
+  addEventListener("error",()=>document.documentElement.classList.remove("rv-on"));
+})();
 loadSheet();
 /* Copia para ver el catálogo sin señal (solo en la página publicada) */
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
