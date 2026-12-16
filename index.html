@@ -1086,8 +1086,10 @@ function makeItem(o,i){
   /* Colores con foto que ya no están en el Sheet (se agotaron): siguen visibles como "A pedido" */
   phRaw.forEach((r,i)=>{ if(kinds[i]==="vid"||phCols[i]) return; const c=colorFromName(r); if(!c) return;
     const k=cl.find(x=>colorKey(x.c)===colorKey(c)); if(!k){ cl.push({c,st:"order"}); colors.push(c); } phCols[i]=k?k.c:c; });
-  /* Orden: en tienda, en camino, a pedido */
-  const ord=cl.map((x,i)=>[x,i]).sort((a,b)=>ST_RANK[a[0].st]-ST_RANK[b[0].st]||a[1]-b[1]).map(a=>a[0]);
+  /* Orden: el de las fotos en Drive (01, 02…), así los colores van igual que la galería y el primero es el de la portada.
+     Los colores sin foto van al final: en tienda, en camino y a pedido. La tarjeta los agrupa por estado sin cambiar este orden. */
+  const firstPh=x=>{ const i=phCols.findIndex(p=>p&&colorKey(p)===colorKey(x.c)); return i<0?Infinity:i; };
+  const ord=cl.map((x,i)=>[x,i,firstPh(x)]).sort((a,b)=>(a[2]-b[2])||(a[2]===Infinity?ST_RANK[a[0].st]-ST_RANK[b[0].st]:0)||a[1]-b[1]).map(a=>a[0]);
   colors.length=0; ord.forEach(x=>colors.push(x.c));
   const cst=Object.fromEntries(ord.map(x=>[x.c,x.st]));
   const spin=all.filter(t=>/^R:/.test(t)).map(t=>t.slice(2)), spinColor=(all.find(t=>/^RC:/.test(t))||"").slice(3).replace(/\+/g," ");
