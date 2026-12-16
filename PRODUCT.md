@@ -64,3 +64,11 @@ Que el cliente vea el precio, los colores, la disponibilidad y la cuota aproxima
 
 - Contraste WCAG AA, botones de al menos 44 px para el pulgar, lenguaje simple.
 - Pensado para celulares de gama media y conexiones lentas de provincia (fotos en miniatura y carga diferida).
+
+## Portada (rama portada-interactiva)
+
+- Portada de dos capas (fondo + moto recortada) arriba del catálogo; se edita en la pestaña **"Portada"** del Sheet (campo/valor). La pestaña Web la publica en las columnas "Portada campo" y "Portada valor".
+- Imágenes en la carpeta de Drive **PortadaMalhuayza**; el script `apps-script/sincronizar-portada.gs` llena los IDs en la pestaña Portada. También se puede pegar un enlace de Drive.
+- Movimiento: mouse en computadora; flotado suave en celular e inclinación solo en Android (sin pedir permiso en iPhone); quieta con "reducir movimiento".
+- Aparición al bajar: 0,5 s, 18 px, una sola vez, escalonado máx. 6, sin animar al filtrar o buscar; si falla el JavaScript todo se ve normal.
+- Para probar sin datos: `index.html?portada=prueba` (usa las imágenes de la carpeta `prueba/`).
