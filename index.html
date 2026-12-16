@@ -37,6 +37,8 @@
   --ok-soft:#e3f4ea;
   --wait:#855b00;
   --wait-soft:#fbf1d6;
+  --transit:#1f5fa8;
+  --transit-soft:#e6f0fb;
   --new:#1f5fd6;
   --new-soft:#e4ecfd;
   --wa:#15803d;
@@ -57,7 +59,7 @@
   :root:not([data-theme="light"]){
     --bg:#121315;--surface:#1c1e21;--ink:#f1f1ef;--muted:#a3a9b1;--line:#2d3035;
     --brand:#ef3b40;--brand-ink:#ffffff;--brand-soft:#3a1c1d;
-    --ok:#4cc483;--ok-soft:#173527;--wait:#e5b44a;--wait-soft:#3a2f14;--new:#79a4ff;--new-soft:#1b2846;--wa:#15803d;
+    --ok:#4cc483;--ok-soft:#173527;--wait:#e5b44a;--wait-soft:#3a2f14;--transit:#7fb2ef;--transit-soft:#172a42;--new:#79a4ff;--new-soft:#1b2846;--wa:#15803d;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
     --glass:rgba(18,19,21,.72);--glass-strong:rgba(24,26,29,.85);--glass-edge:rgba(255,255,255,.08);--scrim:rgba(0,0,0,.6);--ph1:#26292d;--ph2:#33363b;
     color-scheme:dark;
@@ -66,7 +68,7 @@
 :root[data-theme="dark"]{
   --bg:#121315;--surface:#1c1e21;--ink:#f1f1ef;--muted:#a3a9b1;--line:#2d3035;
   --brand:#ef3b40;--brand-ink:#ffffff;--brand-soft:#3a1c1d;
-  --ok:#4cc483;--ok-soft:#173527;--wait:#e5b44a;--wait-soft:#3a2f14;--new:#79a4ff;--new-soft:#1b2846;--wa:#15803d;
+  --ok:#4cc483;--ok-soft:#173527;--wait:#e5b44a;--wait-soft:#3a2f14;--transit:#7fb2ef;--transit-soft:#172a42;--new:#79a4ff;--new-soft:#1b2846;--wa:#15803d;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
   --glass:rgba(18,19,21,.72);--glass-strong:rgba(24,26,29,.85);--glass-edge:rgba(255,255,255,.08);--scrim:rgba(0,0,0,.6);--ph1:#26292d;--ph2:#33363b;
   color-scheme:dark;
@@ -317,7 +319,7 @@ img[data-ld].ok{animation:imgIn 280ms ease-out}
 .badge{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.01em}
 .badge.stock{background:var(--ok-soft);color:var(--ok)}
 .badge.order{background:var(--wait-soft);color:var(--wait)}
-.badge.transit{background:#E6F0FB;color:#1F5FA8}
+.badge.transit{background:var(--transit-soft);color:var(--transit)}
 .badge.new{background:var(--new-soft);color:var(--new)}
 .badge.last{background:var(--brand-soft);color:var(--brand)}
 .badge.deal{background:var(--brand);color:var(--brand-ink)}
@@ -349,6 +351,22 @@ img[data-ld].ok{animation:imgIn 280ms ease-out}
 .colors{display:flex;gap:5px;flex-wrap:wrap;align-items:center;min-height:18px}
 .sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18);flex:none}
 .more{font-size:12px;color:var(--muted)}
+/* Tarjeta: colores de otra disponibilidad, separados con una palabra */
+.cg{font-size:11px;font-weight:700;margin:0 1px 0 5px;white-space:nowrap}
+.cg.transit{color:var(--transit)}
+.cg.order{color:var(--wait)}
+.sw.dim{opacity:.55;box-shadow:inset 0 0 0 2px var(--surface);border:1px dashed var(--muted)}
+/* Compartir búsqueda y aviso de enlace compartido */
+.sum-act{display:flex;align-items:center;gap:8px;margin-left:auto}
+.share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.share-btn .sh-short{display:none}
+@media (max-width:560px){.share-btn .sh-long{display:none}.share-btn .sh-short{display:inline}}
+@media (hover:hover){.share-btn:hover{border-color:var(--ink)}}
+.share-btn:active{transform:scale(.97)}
+.shared{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--brand-soft);color:var(--ink)}
+.shared b{display:block;font-size:14.5px}
+.shared span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.shared .ghost{background:var(--surface);min-height:40px;white-space:nowrap}
 .price small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 .price b{font-family:var(--font-display);font-size:34px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em}
 .price em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -418,6 +436,7 @@ img[data-ld].ok{animation:imgIn 280ms ease-out}
 .tray button{text-decoration:none;border:0;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .tray .t-wa{background:var(--wa);color:#fff}
 .tray .t-cmp{background:var(--bg);color:var(--ink)}
+.tray .t-sh{background:var(--bg);color:var(--ink);padding:7px 9px;display:inline-flex}
 .tray .t-x{background:transparent;color:var(--bg);opacity:.75;padding:8px}
 
 /* Tiendas */
@@ -503,8 +522,27 @@ img[data-ld].ok{animation:imgIn 280ms ease-out}
 @media (hover:hover){.color-pill.pick:hover{border-color:var(--ink)}}
 .color-pill.pick:active{transform:scale(.96)}
 .color-pill.pick[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);color:var(--brand)}
-.color-pill.off{opacity:.6}
-.color-pill.off small{font-size:11px;color:var(--muted);margin-left:2px}
+.color-pill .cp-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.cp-tag{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.color-pill.order{border-style:dashed}
+.color-pill.order .cp-tag{color:var(--wait)}
+.color-pill.transit .cp-tag{color:var(--transit)}
+.color-pill.pick.order[aria-pressed="true"],.color-pill.pick.transit[aria-pressed="true"]{border-style:solid}
+/* Aviso del color elegido: cuándo llega y botón para pedirlo */
+.color-note{margin-top:10px;background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:10px}
+.color-note p{margin:0;font-size:14px;line-height:1.45}
+.color-note p span{font-weight:700}
+.cn-st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:2px}
+.cn-st.stock{background:var(--ok-soft);color:var(--ok)}
+.cn-st.transit{background:var(--transit-soft);color:var(--transit)}
+.cn-st.order{background:var(--wait-soft);color:var(--wait)}
+/* Color sin foto todavía */
+.soon{flex:0 0 100%;width:100%;min-width:100%;aspect-ratio:4/3;position:relative;border-radius:14px;overflow:hidden;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bg);color:var(--muted);text-align:center;border:1px dashed var(--line)}
+.soon::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.13}
+.soon svg{position:relative;width:44%;max-width:240px;height:auto;opacity:.45;margin-bottom:6px}
+.soon b{position:relative;font-family:var(--font-display);font-size:24px;font-weight:700;text-transform:uppercase;color:var(--ink);letter-spacing:.01em;line-height:1}
+.soon small{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
+.lb .soon{height:100%;aspect-ratio:auto;border-radius:0;border:0}
 .sheet .wa,.sheet .primary{padding:13px;font-size:16px}
 .cmp{overflow-x:auto}
 .cmp table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
@@ -662,6 +700,9 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
         <h2 class="section-title" id="heading">Todo el catálogo</h2>
         <p id="count"></p>
       </div>
+
+      <div class="sum-act">
+      <button class="share-btn" id="shareSearch" type="button" hidden aria-label="Compartir esta búsqueda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="sh-long">Compartir esta búsqueda</span><span class="sh-short">Compartir</span></button>
       <label class="sort" for="sort"><span class="sr">Ordenar</span>
         <select id="sort">
           <option value="type">Por tipo</option>
@@ -672,7 +713,9 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
           <option value="name">Nombre (A–Z)</option>
         </select>
       </label>
+      </div>
     </div>
+    <div class="shared" id="shared" role="status" hidden></div>
     <p class="stale" id="stale" role="status" hidden></p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <p class="grid-note">Precios en soles, incluyen IGV; el SOAT no está incluido. Precio especial hasta agotar stock.<br>*Inicial mínima referencial (20 % del precio) para financiar con Global Go, sujeto a su evaluación crediticia. Simula tus cuotas en la pestaña Cuotas.</p>
@@ -774,8 +817,8 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
       <details><summary>¿Cómo presento un reclamo?</summary><p>En nuestro <a href="#libro-reclamaciones">Libro de Reclamaciones virtual</a> o en el libro físico de cualquiera de nuestras tiendas. Respondemos en un plazo máximo de 15 días hábiles.</p></details>
       <details><summary>¿Dónde veo todos los colores de una moto?</summary><p>En la tienda de Av. La Victoria 268 (a espaldas del Plaza Vea) tenemos más espacio y la mayoría de colores disponibles. En las otras sedes exhibimos un modelo de cada uno.</p></details>
       <details><summary>¿Tienen repuestos y taller?</summary><p>Sí. Repuestos originales de las marcas que vendemos, y accesorios, en la tienda principal (Jr. Américo Oré 155) y taller al frente, en Jr. Américo Oré 145. Escribe al WhatsApp de repuestos y taller para agendar tu mantenimiento.</p></details>
-      <details><summary>¿Qué significa “En camino”?</summary><p>Son unidades que ya pedimos y están por llegar a la tienda. Escríbenos y te separamos una o te confirmamos la fecha de llegada.</p></details>
-      <details><summary>¿Qué significa “A pedido”?</summary><p>El modelo no está ahora en tienda, pero lo pedimos para ti. Escríbenos y te confirmamos el tiempo de llegada. Si la ficha indica el año (por ejemplo, “Año 2023/24”), es el año de fabricación de esas unidades.</p></details>
+      <details><summary>¿Qué significa “En camino”?</summary><p>Son unidades (o colores) que ya pedimos y están por llegar a la tienda. Escríbenos y te separamos una o te confirmamos la fecha de llegada.</p></details>
+      <details><summary>¿Qué significa “A pedido”?</summary><p>El modelo o ese color no está ahora en tienda, pero lo pedimos para ti. Llega en 4 a 6 días hábiles desde que pagas el adelanto (mínimo 50 % del precio) o el precio total. Si la ficha indica el año (por ejemplo, “Año 2023/24”), es el año de fabricación de esas unidades.</p></details>
       <details><summary>¿Qué es un “Precio especial”?</summary><p>Son unidades nuevas de años de fabricación anteriores que ofrecemos a un precio menor, válido hasta agotar stock. En la ficha verás el precio especial y el precio de lista.</p></details>
     </div>
   </div>
@@ -806,6 +849,7 @@ button,a,.store,select{touch-action:manipulation;-webkit-tap-highlight-color:tra
   <span id="trayTxt"></span>
   <button class="t-cmp" id="trayCmp" type="button">Comparar</button>
   <button class="t-wa" id="trayWa" type="button">Enviar</button>
+  <button class="t-sh" id="traySh" type="button" aria-label="Compartir enlace de la selección" title="Compartir enlace de la selección"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
   <button class="t-x" id="trayX" type="button" aria-label="Quitar selección">✕</button>
 </div>
 
@@ -1003,27 +1047,52 @@ function photoColor(raw,colors){
 const parseDate = s => { if(!s) return null; const [d,m,y]=s.split("/").map(Number); return new Date(y,m-1,d); };
 const TODAY = new Date();
 
-/* Limpia colores del Sheet: quita cantidades "(2)" y "A pedido:", separa por coma o "|", sin repetidos */
-function cleanColors(s){
-  if(!s) return [];
+/* Limpia colores del Sheet: quita cantidades "(2)" y separa por coma o "|", sin repetidos.
+   Cada color lleva su estado: lo que va después de "En camino:" está en camino, lo que va después de
+   "A pedido:" se pide; el resto está en tienda. Si un color aparece en varias listas, gana tienda y luego en camino. */
+const ST_RANK = {stock:0,transit:1,order:2};
+function parseColors(s){
   const out=[];
-  String(s).split(/[,|\n]/).forEach(p=>{
-    const c=p.replace(/a pedido:|en camino:/i,"").replace(/\(\d+\)/g,"").replace(/\s+/g," ").trim().toUpperCase();
-    if(c&&!out.includes(c)) out.push(c);
+  String(s||"").split(/[|\n]/).forEach(seg=>{
+    let st="stock"; seg=seg.trim();
+    if(/^a pedido:/i.test(seg)){ st="order"; seg=seg.replace(/^a pedido:/i,""); }
+    else if(/^en (camino|tr[aá]nsito):/i.test(seg)){ st="transit"; seg=seg.replace(/^en (camino|tr[aá]nsito):/i,""); }
+    seg.split(",").forEach(p=>{
+      const c=p.replace(/\(\d+\)/g,"").replace(/\s+/g," ").trim().toUpperCase(); if(!c) return;
+      const k=out.find(o=>colorKey(o.c)===colorKey(c));
+      if(!k) out.push({c,st}); else if(ST_RANK[st]<ST_RANK[k.st]) k.st=st;
+    });
   });
   return out;
+}
+function cleanColors(s){ return parseColors(s).map(o=>o.c); }
+/* Color escrito en el nombre de una foto que no está en el Sheet ("ROJO+LATERAL" -> "ROJO"): las primeras palabras de color */
+const COLOR_WORDS = new Set(["MATE"]);
+function colorFromName(raw){
+  const w=String(raw||"").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[\s+_-]+/).filter(Boolean);
+  let i=0; while(i<w.length&&/^\d+$/.test(w[i])) i++;
+  const got=[]; for(;i<w.length;i++){ if(COLOR_HEX[w[i]]||(got.length&&COLOR_WORDS.has(w[i]))) got.push(w[i]); else break; }
+  return got.length?got.join(" "):"";
 }
 const toNum = v => { const t=String(v??"").replace(/[^\d,.]/g,""); if(!t) return 0; const i=t.split(",")[0].replace(/\./g,""); return parseInt(i,10)||0; };
 function makeItem(o,i){
   const ld=parseDate(o.last);
-  const colors=cleanColors(o.colors);
+  const cl=parseColors(o.colors), colors=cl.map(x=>x.c);
   const nt=readNote(o.note,o.price);
   const all=(o.photos||[]).map(String), toks=all.filter(t=>!/^RC?:/.test(t)),
     kinds=toks.map(t=>/^V:/.test(t)?"vid":/^G:/.test(t)?"gif":"img"), bare=toks.map(t=>t.replace(/^[VG]:/,"")),
-    phIds=bare.map(t=>t.split("~")[0]), phCols=bare.map((t,i)=>kinds[i]==="vid"?"":photoColor((t.split("~")[1]||"").replace(/\+/g," "),colors));
+    phIds=bare.map(t=>t.split("~")[0]), phRaw=bare.map(t=>(t.split("~")[1]||"").replace(/\+/g," ").replace(/\.(jpe?g|png|webp|gif)$/i,"")),
+    phCols=phRaw.map((r,i)=>kinds[i]==="vid"?"":photoColor(r,colors));
+  /* Colores con foto que ya no están en el Sheet (se agotaron): siguen visibles como "A pedido" */
+  phRaw.forEach((r,i)=>{ if(kinds[i]==="vid"||phCols[i]) return; const c=colorFromName(r); if(!c) return;
+    const k=cl.find(x=>colorKey(x.c)===colorKey(c)); if(!k){ cl.push({c,st:"order"}); colors.push(c); } phCols[i]=k?k.c:c; });
+  /* Orden: en tienda, en camino, a pedido */
+  const ord=cl.map((x,i)=>[x,i]).sort((a,b)=>ST_RANK[a[0].st]-ST_RANK[b[0].st]||a[1]-b[1]).map(a=>a[0]);
+  colors.length=0; ord.forEach(x=>colors.push(x.c));
+  const cst=Object.fromEntries(ord.map(x=>[x.c,x.st]));
   const spin=all.filter(t=>/^R:/.test(t)).map(t=>t.slice(2)), spinColor=(all.find(t=>/^RC:/.test(t))||"").slice(3).replace(/\+/g," ");
   return {id:i,brand:o.brand,model:o.model,type:o.type,cc:o.cc,ccNum:parseInt(o.cc,10)||0,electric:/w$/i.test(o.cc),
-    colors,stock:o.stock,camino:o.camino||0,price:nt.offer||o.price,list:o.price,offer:!!nt.offer,note:nt.note,last:ld,sedes:o.sedes||"",photos:phIds.length?phIds:spin.slice(0,1),photoColors:phIds.length?phCols:spin.slice(0,1).map(()=>""),spin,spinColor,
+    colors,cst,stock:o.stock,camino:o.camino||0,price:nt.offer||o.price,list:o.price,offer:!!nt.offer,note:nt.note,last:ld,sedes:o.sedes||"",photos:phIds.length?phIds:spin.slice(0,1),photoColors:phIds.length?phCols:spin.slice(0,1).map(()=>""),spin,spinColor,
     kinds:phIds.length?kinds:spin.slice(0,1).map(()=>"img"), cover:phIds.length?(phIds[kinds.indexOf("img")]||phIds[kinds.indexOf("gif")]||phIds[0]):(spin[0]||""), hasVideo:kinds.includes("vid"),
     isNew: !!ld && o.stock>0 && (TODAY-ld)/864e5<=NEW_DAYS,
     isLast: o.stock===1,
@@ -1095,11 +1164,16 @@ const cap = s => s.charAt(0)+s.slice(1).toLowerCase();
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function swatch(name){
-  const parts = name.replace("MATE","").trim().split(/\s+/).map(w=>COLOR_HEX[w]).filter(Boolean);
+function swBg(name){
+  /* "AZUL OSCURO" / "GRIS CLARO": el color base, más oscuro o más claro */
+  const tone=/\bOSCURO\b/.test(name)?"black":/\bCLARO\b/.test(name)?"white":"";
+  const parts = name.replace("MATE","").trim().split(/\s+/).map(w=>COLOR_HEX[w]).filter(Boolean).map(h=>tone?`color-mix(in srgb,${h} 62%,${tone})`:h);
   if(!parts.length) return "";
-  const bg = parts.length>1 ? `linear-gradient(135deg,${parts[0]} 50%,${parts[1]} 50%)` : parts[0];
-  return `<span class="sw" style="background:${bg}" title="${cap(name)}"></span>`;
+  return parts.length>1 ? `linear-gradient(135deg,${parts[0]} 50%,${parts[1]} 50%)` : parts[0];
+}
+function swatch(name,cls,st){
+  const bg=swBg(name); if(!bg) return "";
+  return `<span class="sw${cls?" "+cls:""}" style="background:${bg}" title="${cap(name)}${st?" · "+st:""}"></span>`;
 }
 function icon(type){
   const wheel=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${r/4}" fill="currentColor"/>`;
@@ -1165,7 +1239,7 @@ function contactSheet(msg,sub){
     <div class="wa-list">${SALES.map(n=>`<a class="wa-item" href="${wa(n,msg)}" target="_blank" rel="noopener"><div><b>${SALES_LABEL[n]||"Contacto"}</b><span>${fmtNum(n)}</span></div><i>Escribir</i></a>`).join("")}</div>
     <p class="note">Te respondemos de lunes a sábado, de 8:00 a. m. a 7:00 p. m.</p>`;
 }
-const pageBase = () => location.href.split("#")[0];
+const pageBase = () => location.origin+location.pathname;   // sin filtros ni ficha abierta
 /* Lo que incluye cada compra (se muestra en la ficha de cada vehículo) */
 const CHECK = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>`;
 const INCLUDED = `<div class="incl"><div class="meta" style="margin-bottom:8px"><span>Incluido con tu compra</span></div><ul>
@@ -1194,10 +1268,14 @@ const store = {
 };
 
 /* ================= ESTADO ================= */
-const S = {q:"",types:new Set(),brands:new Set(),ccs:new Set(),avail:new Set(),max:23000,sort:"type"};
+const S = {q:"",types:new Set(),brands:new Set(),ccs:new Set(),avail:new Set(),only:new Set(),max:23000,sort:"type"};
 const CC_LABEL = {"0-125":"Hasta 125cc","126-175":"150–175cc","176-200":"200cc","201-250":"250cc","251-9999":"300cc a más","el":"Eléctricas"};
 const AVAIL_LABEL = {stock:"En tienda",transit:"En camino",order:"A pedido"};
 const availOf = d => d.stock ? "stock" : d.camino ? "transit" : "order";
+/* Estado de un color; sin estado en el Sheet, toma el del modelo */
+const colorSt = (d,c) => (d.cst&&d.cst[c]) || availOf(d);
+/* Un modelo entra en un filtro de disponibilidad si él o alguno de sus colores tiene ese estado */
+const availHas = (d,v) => availOf(d)===v || d.colors.some(c=>colorSt(d,c)===v);
 const toggleIn = (set,v) => { set.has(v) ? set.delete(v) : set.add(v); return set.has(v); };
 let favs = new Set(store.get("mm-favs",[]).filter(k=>BY_KEY[k]));
 
@@ -1280,7 +1358,8 @@ function filtered(){
       const [a,b]=r.split("-").map(Number); return !d.electric&&d.ccNum>=a&&d.ccNum<=b;
     })) return false;
     if(d.price>S.max) return false;
-    if(S.avail.size&&!S.avail.has(availOf(d))) return false;
+    if(S.avail.size&&![...S.avail].some(v=>availHas(d,v))) return false;
+    if(S.only.size&&!S.only.has(d.key)) return false;
     return words.every(w=>d.text.includes(w));
   });
   const by={
@@ -1303,9 +1382,23 @@ function badgesHtml(d){
     (d.spin.length?`<span class="badge spin">360°</span>`:"")+
     (d.hasVideo?`<span class="badge vid">▶ Video</span>`:"");
 }
+/* Colores de la tarjeta: los de la misma disponibilidad que el modelo van primero; los demás, separados con su estado */
+const ST_SHORT = {stock:"En tienda",transit:"En camino",order:"A pedido"};
+function cardColors(d){
+  if(!d.colors.length) return "";
+  const g={stock:[],transit:[],order:[]}; d.colors.forEach(c=>g[colorSt(d,c)].push(c));
+  const keys=["stock","transit","order"].filter(k=>g[k].length);
+  let left=6, out="";
+  keys.forEach((k,i)=>{
+    const show=g[k].slice(0,Math.max(0,left)); left-=show.length;
+    if(!show.length) return;
+    if(i>0) out+=`<span class="cg ${k}">${ST_SHORT[k]}</span>`;
+    out+=show.map(c=>swatch(c,i>0&&k==="order"?"dim":"",keys.length>1?ST_SHORT[k]:"")).join("");
+  });
+  return out+(d.colors.length>6?`<span class="more">+${d.colors.length-6}</span>`:"");
+}
 function card(d){
-  const sw=d.colors.slice(0,6).map(swatch).join("");
-  const more=d.colors.length>6?`<span class="more">+${d.colors.length-6}</span>`:"";
+  const sw=cardColors(d), more="";
   return `<article class="card">
     <button class="card-img" type="button" data-open="${d.id}" aria-label="Ver detalle de ${esc(d.brand+" "+d.model)}">
       ${icon(d.type)}${d.photos.length?imgTag(d.cover,600,d.brand+" "+d.model):""}<span class="badges">${badgesHtml(d)}</span>
@@ -1330,10 +1423,10 @@ function renderCatalog(){
   const tl=[...S.types].map(t=>TYPE_LABEL[t]), bl=[...S.brands];
   const short=a=>a.length>2?`${a.slice(0,2).join(", ")} +${a.length-2}`:a.join(", ");
   const parts=[short(tl),short(bl)].filter(Boolean);
-  $("heading").textContent = parts.length ? parts.join(" · ") : "Todo el catálogo";
+  $("heading").textContent = parts.length ? parts.join(" · ") : S.only.size ? "Selección compartida" : "Todo el catálogo";
   const inStock=list.filter(d=>d.stock).length;
   $("count").textContent = `${list.length} modelo${list.length===1?"":"s"} · ${inStock} en tienda`;
-  const active=S.types.size+S.brands.size+S.ccs.size+S.avail.size+(S.max<+$("fPrice").max?1:0);
+  const active=S.types.size+S.brands.size+S.ccs.size+S.avail.size+(S.only.size?1:0)+(S.max<+$("fPrice").max?1:0);
   $("filterCount").textContent=active;
   $("toggleFilters").classList.toggle("on",active>0);
   $("fPriceVal").textContent=fmt(S.max);
@@ -1347,17 +1440,21 @@ function renderCatalog(){
     ...[...S.types].map(v=>[`types:${v}`,TYPE_LABEL[v]]),
     ...[...S.brands].map(v=>[`brands:${v}`,v]),
     ...[...S.ccs].map(v=>[`ccs:${v}`,CC_LABEL[v]]),
-    ...[...S.avail].map(v=>[`avail:${v}`,AVAIL_LABEL[v]])
+    ...[...S.avail].map(v=>[`avail:${v}`,AVAIL_LABEL[v]]),
+    ...(S.only.size?[["only:*",`Selección compartida (${S.only.size})`]]:[])
   ].map(([k,l])=>`<button class="af" type="button" data-clear="${esc(k)}" aria-label="Quitar filtro ${esc(l)}">${esc(l)} ✕</button>`);
   if(af.length>1) af.push(`<button class="af" type="button" data-clear="all">Quitar todos</button>`);
   $("activeFilters").innerHTML=af.join("");
+  $("shareSearch").hidden = !(active||S.q.trim()||S.sort!=="type");
+  if(TOUCHED) $("shared").hidden=true;
+  syncUrl();
 }
 /* Sin resultados: explica qué pasó y ofrece una salida (quitar filtros, ver todo o preguntar por WhatsApp) */
 const FLAG = `<svg class="empty-flag" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6v54" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 8h40v26H12z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M12 8h10v6.5H12zM32 8h10v6.5H32zM22 14.5h10V21H22zM42 14.5h10V21H42zM12 21h10v6.5H12zM32 21h10v6.5H32zM22 27.5h10V34H22zM42 27.5h10V34H42z" fill="currentColor"/></svg>`;
 let emptyT=0;
 function emptyHtml(){
   const q=S.q.trim(), words=norm(q).split(/\s+/).filter(Boolean);
-  const nf=S.types.size+S.brands.size+S.ccs.size+S.avail.size+(S.max<+$("fPrice").max?1:0);
+  const nf=S.types.size+S.brands.size+S.ccs.size+S.avail.size+S.only.size+(S.max<+$("fPrice").max?1:0);
   const alt = q&&nf ? DATA.filter(d=>words.every(w=>d.text.includes(w))).length : 0;
   clearTimeout(emptyT); if(q) emptyT=setTimeout(()=>track("busqueda_sin_resultados",{termino:q.slice(0,60)}),1500);
   return `<div class="empty" role="status">${FLAG}
@@ -1392,11 +1489,14 @@ function playVideo(v){
   const g=v.closest(".gal"); track("ver_video",{modelo:g?g.dataset.alt:""});
 }
 function stopVideos(root,except){ if(!root) return; root.querySelectorAll(".vid.playing").forEach(v=>{ if(v===except) return; v.classList.remove("playing"); const f=v.querySelector("iframe"); if(f) f.remove(); }); }
-function galleryHtml(ids,alt,cover,full,colors,kinds){
+/* Cuadro para un color que aún no tiene foto */
+const soonTag = (c,type) => `<div class="soon" style="--c:${swBg(c)||"var(--line)"}" role="img" aria-label="${esc(cap(c))}: foto próximamente">${icon(type||"")}<b>Foto próximamente</b><small>${swatch(c)}${esc(cap(c))}</small></div>`;
+function galleryHtml(ids,alt,cover,full,colors,kinds,type){
   const n=ids.length; colors=colors||[]; kinds=kinds||[];
-  return `<div class="gal${cover?" cover":""}${full?" lb-gal":""}" data-ids="${esc(ids.join(" "))}" data-alt="${esc(alt)}" data-colors="${esc(colors.map(c=>c.replace(/ /g,"+")).join(" "))}" data-kinds="${esc(kinds.join(" "))}">
-    <div class="gallery${cover?" cover":""}" aria-label="Fotos de ${esc(alt)}" tabindex="0">${ids.map((p,i)=>mediaTag(p,kinds[i]||"img",full?1600:1200,`${alt} – ${kinds[i]==="vid"?"video":"foto"} ${i+1}`,i>0)).join("")}</div>
-    ${full?"":`<button class="gal-zoom" type="button" data-zoom aria-label="Ver fotos en pantalla completa">${ZOOM}<span>Ampliar</span></button>`}
+  const real=kinds.some(k=>k!=="soon");
+  return `<div class="gal${cover?" cover":""}${full?" lb-gal":""}" data-ids="${esc(ids.join(" "))}" data-alt="${esc(alt)}" data-colors="${esc(colors.map(c=>c.replace(/ /g,"+")).join(" "))}" data-kinds="${esc(kinds.join(" "))}" data-type="${esc(type||"")}">
+    <div class="gallery${cover?" cover":""}" aria-label="Fotos de ${esc(alt)}" tabindex="0">${ids.map((p,i)=>kinds[i]==="soon"?soonTag(colors[i],type):mediaTag(p,kinds[i]||"img",full?1600:1200,`${alt} – ${kinds[i]==="vid"?"video":"foto"} ${i+1}`,i>0)).join("")}</div>
+    ${full||!real?"":`<button class="gal-zoom" type="button" data-zoom aria-label="Ver fotos en pantalla completa">${ZOOM}<span>Ampliar</span></button>`}
     ${n>1?`<button class="gal-btn prev" type="button" data-gal="-1" aria-label="Foto anterior" hidden>${ARROW(-1)}</button>
     <button class="gal-btn next" type="button" data-gal="1" aria-label="Foto siguiente">${ARROW(1)}</button>
     <div class="gal-dots" aria-hidden="true">${ids.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>
@@ -1587,9 +1687,9 @@ function scrollRow(row){
 
 /* Pantalla completa: las mismas fotos en grande, con flechas, puntos y contador */
 const LB = {open:false,pushed:false,trigger:null};
-function openLightbox(ids,alt,start,trigger,colors,kinds){
+function openLightbox(ids,alt,start,trigger,colors,kinds,type){
   const lb=$("lb");
-  lb.innerHTML=`<button class="lb-x" type="button" data-lb-close aria-label="Cerrar pantalla completa">×</button>${galleryHtml(ids,alt,false,true,colors,kinds)}${ZOOM_CTL}
+  lb.innerHTML=`<button class="lb-x" type="button" data-lb-close aria-label="Cerrar pantalla completa">×</button>${galleryHtml(ids,alt,false,true,colors,kinds,type)}${ZOOM_CTL}
     ${zoomTip()?`<div class="spin-hint zoom-hint" id="zoomHint">${COARSE.matches?"Pellizca o toca dos veces para acercar":"Usa la rueda del mouse o doble clic para acercar"}</div>`:""}`;
   lb.hidden=false; LB.open=true; LB.trigger=trigger||null;
   try{ history.pushState({lb:1},""); LB.pushed=true; }catch(e){}
@@ -1610,8 +1710,17 @@ function closeLightbox(fromHistory){
 }
 
 /* ================= DETALLE DE MOTO ================= */
+/* Fotos de la ficha: las del modelo y, por cada color sin foto, un cuadro "Foto próximamente" */
+function sheetMedia(d){
+  const ids=d.photos.slice(), cols=d.photoColors.slice(), kinds=d.kinds.slice();
+  const linked=cols.some(Boolean);
+  if(linked||!ids.length) d.colors.forEach(c=>{ if(!cols.some(p=>colorKey(p)===colorKey(c))){ ids.push("soon"); cols.push(c); kinds.push("soon"); } });
+  return {ids,cols,kinds};
+}
+let CUR_MOTO=null;   // ficha abierta: {key, color}
 function motoSheet(d){
-  const shareUrl = pageBase()+"#moto-"+d.key;
+  CUR_MOTO={key:d.key,color:""};
+  const shareUrl = pageBase()+"#moto-"+d.key, M=sheetMedia(d);
   return `
     <div class="drag-zone" id="dragZone">
       <div class="grabber" aria-hidden="true"></div>
@@ -1620,16 +1729,16 @@ function motoSheet(d){
         <button class="close" type="button" data-close aria-label="Cerrar">×</button>
       </div>
     </div>
-    ${d.photos.length?galleryHtml(d.photos,`${d.brand} ${d.model}`,false,false,d.photoColors,d.kinds):""}
+    ${M.ids.length?galleryHtml(M.ids,`${d.brand} ${d.model}`,false,false,M.cols,M.kinds,d.type):""}
     ${d.spin.length?`<button class="spin-btn" type="button" data-spin="${d.id}">${SPIN_ICON}<span>Ver en 360°</span>${d.spinColor?`<small>· ${cap(d.spinColor)}</small>`:""}</button>`:""}
-    ${colorsBlock(d)}
+    ${colorsBlock(d,M.cols)}
     <div class="badges" style="position:static;flex-direction:row;flex-wrap:wrap">${badgesHtml(d)}</div>
     <div class="price"><small>${d.offer?"Precio especial por año del modelo":"Precio de lista"}</small><b>${fmtP(d.price)}</b>${d.offer?`<del>Precio de lista ${fmt(d.list)}</del>`:""}<em>Incluye IGV · SOAT no incluido${d.offer?" · Hasta agotar stock":""}<br>En cuotas con Global Go: inicial desde <strong>${fmt(initFrom(d.price))}</strong> (20 %), sujeto a evaluación.</em></div>
     <dl class="dl">
       <dt>Marca</dt><dd>${d.brand}</dd>
       <dt>Tipo</dt><dd>${d.type}</dd>
       <dt>${d.electric?"Potencia":"Cilindrada"}</dt><dd>${d.cc}</dd>
-      <dt>Disponibilidad</dt><dd>${d.stock?`En tienda (${d.stock} ${d.stock===1?"unidad":"unidades"})`:d.camino?"En camino: llega pronto":"A pedido"}</dd>
+      <dt>Disponibilidad</dt><dd>${d.stock?`En tienda (${d.stock} ${d.stock===1?"unidad":"unidades"})`:d.camino?"En camino: llega pronto":"A pedido"}${d.colors.some(c=>colorSt(d,c)!==availOf(d))?availMix(d):""}</dd>
       ${d.sedes?`<dt>Dónde verla</dt><dd>${esc(d.sedes).replace(/\n/g,"<br>")}</dd>`:""}
       ${d.note?`<dt>Modelo</dt><dd>${esc(d.note)}</dd>`:""}
     </dl>
@@ -1639,26 +1748,54 @@ function motoSheet(d){
       <button class="ghost" type="button" data-calc="${d.key}">Calcular cuotas</button>
       <button class="ghost" type="button" data-fav-sheet="${d.key}" aria-pressed="${favs.has(d.key)}">${favs.has(d.key)?"✓ Me interesa":"♡ Me interesa"}</button>
     </div>
-    <button class="ghost" type="button" data-copy="${esc(shareUrl)}">Copiar enlace de esta moto</button>`;
+    <button class="ghost" type="button" id="copyMoto" data-copy="${esc(shareUrl)}" data-base="${esc(shareUrl)}">Copiar enlace de esta moto</button>`;
 }
 
-/* Colores de la ficha: si las fotos tienen color en el nombre, cada color lleva a su foto */
-function colorsBlock(d){
+/* Colores de la ficha: cada color dice si está en tienda, en camino o a pedido; al tocarlo lleva a su foto
+   (o al cuadro "Foto próximamente") y muestra debajo cuándo llega y un botón para pedirlo por WhatsApp */
+function availMix(d){
+  const n={stock:0,transit:0,order:0}; d.colors.forEach(c=>n[colorSt(d,c)]++);
+  const p=[]; if(n.transit&&availOf(d)!=="transit") p.push(`${n.transit} color${n.transit>1?"es":""} en camino`);
+  if(n.order&&availOf(d)!=="order") p.push(`${n.order} color${n.order>1?"es":""} a pedido`);
+  return p.length?` · ${p.join(" y ")}`:"";
+}
+function colorsBlock(d,gcols){
   if(!d.colors.length) return `<div><div class="meta" style="margin-bottom:6px"><span>Colores</span></div><div class="color-list"><span class="more">Consultar colores disponibles</span></div></div>`;
-  const linked=d.photoColors.some(Boolean);
+  gcols=gcols||[];
+  let anyPhoto=false;
   const pills=d.colors.map(c=>{
-    if(!linked) return `<span class="color-pill">${swatch(c)}${cap(c)}</span>`;
-    const i=firstPhotoOf(d,c);
-    return i>=0 ? `<button class="color-pill pick" type="button" data-color-idx="${i}" data-color="${esc(c)}" aria-pressed="false">${swatch(c)}${cap(c)}</button>`
-                : `<span class="color-pill off" title="Aún no tenemos foto de este color">${swatch(c)}${cap(c)}<small>sin foto aún</small></span>`;
+    const st=colorSt(d,c), i=gcols.findIndex(p=>colorKey(p)===colorKey(c)); if(i>=0&&d.photoColors.some(p=>colorKey(p)===colorKey(c))) anyPhoto=true;
+    const tag=st!=="stock"?`<span class="cp-tag">${ST_SHORT[st]}</span>`:"";
+    return `<button class="color-pill pick ${st}" type="button" data-color-idx="${i}" data-color="${esc(c)}" aria-pressed="false" aria-label="${esc(cap(c))}, ${ST_SHORT[st].toLowerCase()}">${swatch(c)}<span class="cp-txt">${tag}<span>${cap(c)}</span></span></button>`;
   }).join("");
-  return `<div><div class="meta" style="margin-bottom:6px"><span>Colores${linked?" · toca uno para ver su foto":""}</span></div><div class="color-list" id="colorList">${pills}</div></div>`;
+  return `<div><div class="meta" style="margin-bottom:6px"><span>Colores · toca uno para ${anyPhoto?"ver su foto":"ver su disponibilidad"}</span></div><div class="color-list" id="colorList" data-id="${d.id}">${pills}</div><div class="color-note" id="colorNote" aria-live="polite" hidden></div></div>`;
+}
+const ORDER_TXT = "Llega en 4 a 6 días hábiles desde el pago del adelanto (mínimo 50 % del precio) o del pago total.";
+function colorNoteHtml(d,c){
+  const st=colorSt(d,c), yr=d.note&&/^a[ñn]o/i.test(d.note)?` Año del modelo: ${esc(d.note.replace(/^a[ñn]o\s*/i,""))}.`:"";
+  const txt = st==="order" ? ORDER_TXT+yr : st==="transit" ? "Llega pronto. Escríbenos para separarla." : "Disponible en nuestras tiendas.";
+  const btn = st==="order" ? "Pedir en este color" : st==="transit" ? "Separar en este color" : "Consultar este color";
+  return `<p><b class="cn-st ${st}">${ST_SHORT[st]}</b> <span>${cap(c)}:</span> ${txt}</p><button class="wa" type="button" data-color-wa="${esc(c)}">${btn}</button>`;
+}
+const msgColor = (d,c) => { const st=colorSt(d,c), n=`la ${d.brand} ${d.model} en color ${cap(c)}`;
+  return st==="order" ? `Hola Malhuayza Motors, me interesa ${n}, a pedido (${fmt(d.price)}). ¿Me ayudan con el pedido?`
+    : st==="transit" ? `Hola Malhuayza Motors, me interesa ${n}, que está en camino (${fmt(d.price)}). ¿Me la pueden separar?`
+    : `Hola Malhuayza Motors, me interesa ${n} (${fmt(d.price)}). ¿Me pueden dar más información?`; };
+/* Marca el color elegido, muestra su aviso y deja el enlace de la moto con ese color */
+function pickColor(color,fromGallery){
+  const list=$("colorList"); if(!list) return;
+  const d=DATA[+list.dataset.id]; if(!d) return;
+  const c=d.colors.find(x=>colorKey(x)===colorKey(color)); if(!c&&fromGallery) return;
+  list.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",c&&colorKey(b.dataset.color)===colorKey(c)?"true":"false"));
+  if(CUR_MOTO&&c) CUR_MOTO.color=c;
+  const note=$("colorNote"); if(note){ note.hidden=!c; note.innerHTML=c?colorNoteHtml(d,c):""; }
+  const cp=$("copyMoto"); if(cp){ cp.dataset.copy=cp.dataset.base+(c?"/"+slug(c):""); cp.textContent=c?`Copiar enlace (color ${cap(c)})`:"Copiar enlace de esta moto"; }
 }
 function bindColorPicks(){
-  const g=$("sheet").querySelector(".gal"), list=$("colorList"); if(!g||!list) return;
-  const mark=color=>list.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",colorKey(b.dataset.color)===colorKey(color)?"true":"false"));
-  g.addEventListener("galchange",e=>mark(e.detail.color));
-  const i=g._i||0, c=(g.dataset.colors||"").split(" ")[i]; mark((c||"").replace(/\+/g," "));
+  const g=$("sheet").querySelector(".gal"), list=$("colorList"); if(!list) return;
+  if(!g) return;
+  g.addEventListener("galchange",e=>pickColor(e.detail.color,true));
+  const i=g._i||0, c=(g.dataset.colors||"").split(" ")[i]; if(c) pickColor(c.replace(/\+/g," "),true);
 }
 
 /* ================= TIENDAS ================= */
@@ -1793,7 +1930,7 @@ function compareSheet(){
         ${row("Precio",d=>fmt(d.price),true)}
         ${row("Inicial desde*",d=>fmt(initFrom(d.price)),true)}
         ${row("Disponibilidad",d=>d.stock?`En tienda (${d.stock})`:d.camino?"En camino":"A pedido")}
-        ${row("Colores",d=>d.colors.length?d.colors.map(cap).join(", "):"A consultar")}
+        ${row("Colores",d=>d.colors.length?d.colors.map(c=>cap(c)+(colorSt(d,c)!==availOf(d)?` (${ST_SHORT[colorSt(d,c)].toLowerCase()})`:"")).join(", "):"A consultar")}
       </tbody>
     </table></div>
     <p class="note">Precios con IGV, sin SOAT. *Inicial mínima referencial (20 %) para financiar con Global Go, sujeto a evaluación crediticia.</p>
@@ -1896,6 +2033,79 @@ async function copyText(txt){
   catch(e){ toast("No se pudo copiar en este navegador"); }
 }
 
+/* ================= ENLACES PARA COMPARTIR =================
+   Los filtros, la búsqueda y el orden viven en la dirección (?tipo=scooter&marca=jch&disp=tienda&max=6000…),
+   así cualquier enlace copiado abre la misma vista. c=1 marca un enlace enviado con "Compartir";
+   ver=k1,k2 muestra solo los modelos de una selección. */
+const AV_Q = {stock:"tienda",transit:"camino",order:"pedido"};
+let TOUCHED=false, URL_T=0;
+const touch = () => { TOUCHED=true; };
+function stateQuery(){
+  const p=new URLSearchParams(), j=set=>[...set].join(",");
+  if(S.q.trim()) p.set("q",S.q.trim());
+  if(S.types.size) p.set("tipo",[...S.types].map(slug).join(","));
+  if(S.brands.size) p.set("marca",[...S.brands].map(slug).join(","));
+  if(S.ccs.size) p.set("cc",j(S.ccs));
+  if(S.avail.size) p.set("disp",[...S.avail].map(v=>AV_Q[v]).join(","));
+  if(S.max<+$("fPrice").max) p.set("max",S.max);
+  if(S.sort!=="type") p.set("orden",S.sort);
+  if(S.only.size) p.set("ver",j(S.only));
+  return p.toString().replace(/%2C/g,",");
+}
+function syncUrl(){
+  clearTimeout(URL_T);
+  URL_T=setTimeout(()=>{ const q=stateQuery(); if(location.search.slice(1)===q) return;
+    try{ history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash); }catch(e){} },250);
+}
+/* Lee la dirección y aplica los filtros (los nombres se comparan sin tildes ni mayúsculas) */
+function applyQuery(search){
+  const p=new URLSearchParams(search); if(![...p.keys()].length) return false;
+  const list=k=>(p.get(k)||"").split(",").map(x=>x.trim()).filter(Boolean);
+  const pick=(k,all)=>{ const w=list(k).map(slug); return all.filter(v=>w.includes(slug(v))); };
+  S.types=new Set(pick("tipo",[...new Set(DATA.map(d=>d.type))]));
+  S.brands=new Set(pick("marca",[...new Set(DATA.map(d=>d.brand))]));
+  S.ccs=new Set(list("cc").filter(v=>CC_LABEL[v]));
+  const av=Object.fromEntries(Object.entries(AV_Q).map(([k,v])=>[v,k]));
+  S.avail=new Set(list("disp").map(v=>av[v]).filter(Boolean));
+  S.only=new Set(list("ver").filter(k=>BY_KEY[k]));
+  const mx=+p.get("max"); if(mx>0){ S.max=Math.min(mx,+$("fPrice").max); $("fPrice").value=S.max; }
+  const so=p.get("orden"); if(so&&[...$("sort").options].some(o=>o.value===so)){ S.sort=so; $("sort").value=so; }
+  S.q=p.get("q")||""; $("q").value=S.q;
+  return true;
+}
+/* Texto corto de los filtros: "Scooters · JCH · En tienda · hasta S/ 6,000" */
+function searchDesc(){
+  const a=[...[...S.types].map(t=>TYPE_LABEL[t]||t),...S.brands,...[...S.ccs].map(v=>CC_LABEL[v]),...[...S.avail].map(v=>AVAIL_LABEL[v])];
+  if(S.max<+$("fPrice").max) a.push("hasta "+fmt(S.max));
+  if(S.q.trim()) a.push(`“${S.q.trim()}”`);
+  return a.join(" · ");
+}
+async function shareLink(url,text,okMsg){
+  if(navigator.share&&COARSE.matches){ try{ await navigator.share({text:text+"\n"+url}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text+"\n"+url); toast(okMsg||"Enlace copiado ✓ Pégalo en WhatsApp"); }
+  catch(e){ toast("No se pudo copiar en este navegador"); }
+}
+function shareSearch(){
+  const q=stateQuery(), url=pageBase()+"?"+(q?q+"&":"")+"c=1", n=filtered().length, desc=searchDesc();
+  track("compartir_busqueda",{detalle:desc.slice(0,90)});
+  shareLink(url,`Mira ${n===1?"este modelo":`estos ${n} modelos`} en Malhuayza Motors${desc?` (${desc})`:""}:`);
+}
+function shareFavs(){
+  const items=[...favs].map(k=>BY_KEY[k]).filter(Boolean); if(!items.length) return;
+  const url=pageBase()+"?ver="+items.map(d=>d.key).join(",")+"&c=1";
+  track("compartir_seleccion",{modelos:items.length});
+  shareLink(url,"Te comparto estos modelos de Malhuayza Motors:\n"+items.map(d=>`• ${d.brand} ${d.model} (${fmt(d.price)})`).join("\n")+"\nMíralos aquí:");
+}
+/* Quien abre un enlace compartido ve un aviso con lo que le compartieron y una salida a todo el catálogo */
+function showShared(silent){
+  const n=filtered().length, sel=S.only.size>0, desc=searchDesc();
+  $("shared").innerHTML=`<div><b>${sel?`Te compartieron ${n===1?"1 modelo":`${n} modelos`}`:"Te compartieron esta búsqueda"}</b>${!sel&&desc?`<span>${esc(desc)}</span>`:""}</div><button class="ghost" type="button" data-shared-all>Ver todo el catálogo</button>`;
+  $("shared").hidden=false;
+  if(!silent) trackLater("abrir_enlace_compartido",{tipo:sel?"seleccion":"busqueda",detalle:(sel?[...S.only].join(","):desc).slice(0,90)});
+}
+/* Google Analytics se carga después (solo con cookies aceptadas): el evento espera unos segundos */
+function trackLater(name,params){ setTimeout(()=>track(name,params),4000); }
+
 /* ================= NAVEGACIÓN ================= */
 const VIEWS=["catalogo","tiendas","financiamiento","contacto"];
 const LEGAL=["terminos","privacidad","cookies","garantia","libro-reclamaciones"];
@@ -1913,7 +2123,18 @@ function route(){
   }else if(document.title!==BASE_TITLE) document.title=BASE_TITLE;
   [...VIEWS,"legal"].forEach(v=>$("v-"+v).classList.toggle("on",v===view));
   document.querySelectorAll(".tab").forEach(t=>{ if(t.dataset.view===view) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
-  if(h.startsWith("moto-")&&BY_KEY[h.slice(5)]) openSheet(motoSheet(BY_KEY[h.slice(5)]));
+  if(h.startsWith("moto-")){ const [k,cs]=decodeURIComponent(h.slice(5)).split("/"), d=BY_KEY[k];
+    if(d){ openSheet(motoSheet(d)); if(cs) openColor(d,cs); if(!LINK_SENT){ LINK_SENT=true; trackLater("abrir_enlace_compartido",{tipo:cs?"moto_color":"moto",modelo:d.brand+" "+d.model}); } } }
+}
+let LINK_SENT=false;
+/* Enlace de una moto en un color: abre la ficha directo en la foto de ese color */
+function openColor(d,cs){
+  const c=d.colors.find(x=>slug(x)===cs); if(!c) return;
+  const g=$("sheet").querySelector(".gal"), list=$("colorList");
+  const b=list&&[...list.querySelectorAll(".pick")].find(x=>colorKey(x.dataset.color)===colorKey(c));
+  const i=b?+b.dataset.colorIdx:-1;
+  if(g&&i>=0) requestAnimationFrame(()=>{ const tr=g.querySelector(".gallery"); tr.scrollLeft=i*(tr.clientWidth+8); });
+  pickColor(c);
 }
 function goView(v){ if(location.hash!=="#"+v) location.hash=v; else route(); window.scrollTo(0,0); }
 
@@ -1931,29 +2152,29 @@ document.addEventListener("click",e=>{
 buildCatalogControls(); buildFeatured(); buildStores(); buildContacts(); buildFin();
 const st=openStatus(); $("openTxt").textContent=st.txt; $("openPill").classList.toggle("closed",!st.open); $("openTxt2").textContent=st.txt;
 
-$("q").addEventListener("input",e=>{S.q=e.target.value;renderCatalog();});
-function clearAll(){ S.types.clear();S.brands.clear();S.ccs.clear();S.avail.clear();S.max=+$("fPrice").max;$("fPrice").value=S.max; }
-$("types").addEventListener("click",e=>{const b=e.target.closest(".type-tile");if(!b)return;const on=toggleIn(S.types,b.dataset.t);renderCatalog();if(on)scrollToResults();});
-$("brands").addEventListener("click",e=>{const b=e.target.closest(".brand-tile");if(!b)return;const on=toggleIn(S.brands,b.dataset.b);renderCatalog();if(on)scrollToResults();});
+$("q").addEventListener("input",e=>{touch();S.q=e.target.value;renderCatalog();});
+function clearAll(){ S.types.clear();S.brands.clear();S.ccs.clear();S.avail.clear();S.only.clear();S.max=+$("fPrice").max;$("fPrice").value=S.max; }
+$("types").addEventListener("click",e=>{const b=e.target.closest(".type-tile");if(!b)return;touch();const on=toggleIn(S.types,b.dataset.t);renderCatalog();if(on)scrollToResults();});
+$("brands").addEventListener("click",e=>{const b=e.target.closest(".brand-tile");if(!b)return;touch();const on=toggleIn(S.brands,b.dataset.b);renderCatalog();if(on)scrollToResults();});
 $("activeFilters").addEventListener("click",e=>{
-  const b=e.target.closest(".af");if(!b)return;
+  const b=e.target.closest(".af");if(!b)return;touch();
   if(b.dataset.clear==="all"){clearAll();}
-  else{const i=b.dataset.clear.indexOf(":");S[b.dataset.clear.slice(0,i)].delete(b.dataset.clear.slice(i+1));}
+  else{const i=b.dataset.clear.indexOf(":"), k=b.dataset.clear.slice(0,i), v=b.dataset.clear.slice(i+1); if(v==="*") S[k].clear(); else S[k].delete(v);}
   renderCatalog();
 });
 [["fTypes","types"],["fBrands","brands"],["fCcs","ccs"],["fAvail","avail"]].forEach(([id,key])=>
-  $(id).addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;toggleIn(S[key],b.dataset.v);renderCatalog();}));
+  $(id).addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;touch();toggleIn(S[key],b.dataset.v);renderCatalog();}));
 $("toggleFilters").addEventListener("click",()=>{
   const open=$("filtersWrap").classList.toggle("open");
   $("filtersWrap").inert=!open;
   $("toggleFilters").setAttribute("aria-expanded",open);
 });
-$("fPrice").addEventListener("input",e=>{S.max=+e.target.value;renderCatalog();});
-$("sort").addEventListener("change",e=>{S.sort=e.target.value;renderCatalog();});
-$("reset").addEventListener("click",()=>{clearAll();renderCatalog();});
+$("fPrice").addEventListener("input",e=>{touch();S.max=+e.target.value;renderCatalog();});
+$("sort").addEventListener("change",e=>{touch();S.sort=e.target.value;renderCatalog();});
+$("reset").addEventListener("click",()=>{touch();clearAll();renderCatalog();});
 $("grid").addEventListener("click",e=>{
-  if(e.target.closest("[data-clear-all]")){clearAll();S.q="";$("q").value="";renderCatalog();return;}
-  if(e.target.closest("[data-clear-filters]")){clearAll();renderCatalog();return;}
+  if(e.target.closest("[data-clear-all]")){touch();clearAll();S.q="";$("q").value="";renderCatalog();return;}
+  if(e.target.closest("[data-clear-filters]")){touch();clearAll();renderCatalog();return;}
   const ak=e.target.closest("[data-ask]"); if(ak){openSheet(contactSheet(`Hola Malhuayza Motors, estoy buscando: ${S.q.trim()}. ¿Lo tienen o lo pueden pedir?`,"Consulta de modelo"),ak);return;}
   const f=e.target.closest("[data-fav]"); if(f){toggleFav(f.dataset.fav);return;}
   const c=e.target.closest("[data-consult]"); if(c){const d=DATA[+c.dataset.consult];openSheet(contactSheet(msgMoto(d),d.brand+" "+d.model),c);return;}
@@ -1966,10 +2187,12 @@ $("sheet").addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){closeSheet();return;}
   const pv=e.target.closest(".gal .vid"); if(pv){ playVideo(pv); return; }
   const zg=e.target.closest("[data-zoom], .gal .gallery img"); if(zg){ const g=zg.closest(".gal"); const tr=g.querySelector(".gallery"); stopVideos(g);
-    openLightbox(g.dataset.ids.split(" "),g.dataset.alt,Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth+8)),zg,(g.dataset.colors||"").split(" ").map(c=>c.replace(/\+/g," ")),(g.dataset.kinds||"").split(" ")); return; }
+    openLightbox(g.dataset.ids.split(" "),g.dataset.alt,Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth+8)),zg,(g.dataset.colors||"").split(" ").map(c=>c.replace(/\+/g," ")),(g.dataset.kinds||"").split(" "),g.dataset.type); return; }
   const sp=e.target.closest("[data-spin]"); if(sp){ openSpin(DATA[+sp.dataset.spin],sp); return; }
-  const cb=e.target.closest("[data-color-idx]"); if(cb){ const g=$("sheet").querySelector(".gal"); if(g&&g._goTo){ g._goTo(+cb.dataset.colorIdx);
-    const sh=$("sheet"), top=g.offsetTop-($("dragZone")?$("dragZone").offsetHeight:0)-8; if(sh.scrollTop>top) sh.scrollTo({top:Math.max(0,top),behavior:REDUCED.matches?"auto":"smooth"}); track("ver_color",{modelo:g.dataset.alt,color:cb.dataset.color}); } return; }
+  const cb=e.target.closest("[data-color-idx]"); if(cb){ pickColor(cb.dataset.color); const g=$("sheet").querySelector(".gal"), i=+cb.dataset.colorIdx;
+    if(g&&g._goTo&&i>=0){ g._goTo(i); const sh=$("sheet"), top=g.offsetTop-($("dragZone")?$("dragZone").offsetHeight:0)-8; if(sh.scrollTop>top) sh.scrollTo({top:Math.max(0,top),behavior:REDUCED.matches?"auto":"smooth"}); }
+    track("ver_color",{modelo:(g&&g.dataset.alt)||"",color:cb.dataset.color}); return; }
+  const cw=e.target.closest("[data-color-wa]"); if(cw){ const d=DATA[+$("colorList").dataset.id]; track("consultar_color",{modelo:d.brand+" "+d.model,color:cw.dataset.colorWa,estado:colorSt(d,cw.dataset.colorWa)}); openSheet(contactSheet(msgColor(d,cw.dataset.colorWa),`${d.brand} ${d.model} · ${cap(cw.dataset.colorWa)}`),SH.trigger); return; }
   const cp=e.target.closest("[data-copy]"); if(cp){track("copiar_enlace");copyText(cp.dataset.copy);return;}
   const cs=e.target.closest("[data-consult]"); if(cs){const d=DATA[+cs.dataset.consult];openSheet(contactSheet(msgMoto(d),d.brand+" "+d.model),SH.trigger);return;}
   if(e.target.closest("[data-send-favs]")){openSheet(contactSheet(favsMsg(),"Mi selección"),SH.trigger);return;}
@@ -1993,6 +2216,9 @@ document.addEventListener("gesturestart",e=>{ if(LB.open) e.preventDefault(); })
 window.addEventListener("resize",()=>{ if(LB.open&&LB.zoom) LB.zoom.reset(false); });
 
 $("trayCmp").addEventListener("click",e=>openSheet(compareSheet(),e.currentTarget));
+$("traySh").addEventListener("click",shareFavs);
+$("shareSearch").addEventListener("click",shareSearch);
+$("shared").addEventListener("click",e=>{ if(!e.target.closest("[data-shared-all]")) return; touch(); clearAll(); S.q=""; $("q").value=""; $("shared").hidden=true; renderCatalog(); });
 $("trayWa").addEventListener("click",e=>openSheet(contactSheet(favsMsg(),"Mi selección"),e.currentTarget));
 $("finWa").addEventListener("click",e=>{ track("pedir_evaluacion",{modelo:(BY_KEY[FIN.key]||{}).model||"otro"}); openSheet(contactSheet(FIN.msg,"Evaluación de financiamiento"),e.currentTarget); });
 $("trayX").addEventListener("click",()=>{favs.clear();store.set("mm-favs",[]);document.querySelectorAll("[data-fav]").forEach(b=>b.setAttribute("aria-pressed","false"));renderTray();});
@@ -2014,16 +2240,33 @@ window.addEventListener("hashchange",route);
 window.addEventListener("popstate",()=>{ if(LB.skipPop){ LB.skipPop=false; return; } if(LB.open){ LB.pushed=false; closeLightbox(true); return; } if($("modal").classList.contains("open")&&!SH.closing){ SH.pushed=false; closeSheet(0,true); } });
 
 [$("featRow"),$("brands"),$("types")].forEach(scrollRow);
+const INIT_Q=location.search, SHARED=/(^|[?&])c=1(&|$)/.test(INIT_Q);
+const FROM_LINK=applyQuery(INIT_Q);
 renderCatalog(); renderFin(); renderTray(); route(); onScroll();
+if(FROM_LINK){ if(SHARED) showShared();
+  /* Lleva directo a los resultados (otra vez cuando termina de cargar la página), salvo que la persona ya se haya movido */
+  if(!location.hash.startsWith("#moto-")){ let moved=false; const mv=()=>{moved=true;};
+    ["wheel","touchstart","keydown"].forEach(t=>addEventListener(t,mv,{once:true,passive:true}));
+    const go=()=>{ if(!moved) scrollToResults(); };
+    requestAnimationFrame(()=>requestAnimationFrame(go)); addEventListener("load",()=>setTimeout(go,50)); setTimeout(go,900); } }
 $("why").addEventListener("click",e=>{ const a=e.target.closest("a[href^='#']"); if(!a) return; e.preventDefault(); goView(a.getAttribute("href").slice(1)); });
 if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("seen"); io.disconnect(); } }),{threshold:.15}); io.observe($("why")); } else $("why").classList.add("seen");
 
+/* Si la ficha de una moto quedó abierta mientras llegaban los datos al día, se vuelve a dibujar con ellos */
+function refreshMoto(){
+  if(!CUR_MOTO||!$("modal").classList.contains("open")||!$("colorList")&&!$("copyMoto")) return;
+  const d=BY_KEY[CUR_MOTO.key]; if(!d) return;
+  const color=CUR_MOTO.color, top=$("sheet").scrollTop;
+  $("sheet").innerHTML=motoSheet(d); bindDrag(); bindGalleries($("sheet")); bindColorPicks();
+  if(color) openColor(d,slug(color)); $("sheet").scrollTop=top;
+}
 /* Carga los datos al día desde la pestaña "Web" del Sheet */
 function rebuildControls(){
   ["types","fTypes","brands","fBrands"].forEach(id=>$(id).innerHTML="");
   const keepMax = S.max<+$("fPrice").max ? S.max : null;
   buildCatalogControls(); buildFeatured(); buildFin();
   if(keepMax) { S.max=keepMax; $("fPrice").value=keepMax; }
+  if(FROM_LINK&&!TOUCHED){ applyQuery(INIT_Q); if(SHARED&&!$("shared").hidden) showShared(true); }
   favs = new Set([...favs].filter(k=>BY_KEY[k]));
   if(FIN.key&&FIN.key!=="otro") setFinVehicle(FIN.key);
   renderCatalog(); renderTray();
@@ -2039,7 +2282,8 @@ async function loadSheet(){
     store.set("mm-data",list);
     store.set("mm-extra",{logos:LOGOS,locals:LOCALS});
     store.set("mm-when",Date.now());
-    rebuildControls(); buildStores();
+    rebuildControls(); buildStores(); refreshMoto();
+    if(location.hash.startsWith("#moto-")&&!$("modal").classList.contains("open")) route();   // enlace a un modelo que no estaba en la copia guardada
     $("updated").textContent = "Precios y stock actualizados: "+fmtWhen(Date.now());
     $("stale").hidden=true;
   }catch(e){

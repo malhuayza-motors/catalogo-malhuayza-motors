@@ -32,6 +32,8 @@ Que el cliente vea el precio, los colores, la disponibilidad y la cuota aproxima
 
 - 3 sedes (5 locales) en Huamanga: Jr. Américo Oré 155 (principal, repuestos; taller en el 145), Av. La Victoria 268 (mayor exhibición) y Av. Mariscal Cáceres 509. Lunes a sábado, de 8 a. m. a 7 p. m.
 - Financiamiento con Global Go: cuota inicial desde el 20 % y pagos semanales a 12, 18 o 24 meses.
+- Disponibilidad por color: en la columna "Colores" del Sheet, lo que va tras "En camino:" está en camino y lo que va tras "A pedido:" se pide; el resto está en tienda. Un color con fotos en Drive que ya no figura en el Sheet se muestra "A pedido" (llega en 4 a 6 días hábiles desde el adelanto mínimo del 50 % o el pago total). Un color sin foto muestra "Foto próximamente".
+- Enlaces: los filtros, la búsqueda y el orden viajan en la dirección (?tipo=…&marca=…&disp=tienda|camino|pedido&max=…&orden=…&q=…); ?ver=modelo1,modelo2 muestra una selección; c=1 marca un enlace enviado con "Compartir"; #moto-<modelo>/<color> abre una ficha en un color.
 - La columna "Nota" del Sheet se publica: "hasta S/…" es el precio especial de unidades de años anteriores, y "Año 2023/24" es el año de fabricación de unidades a pedido.
 
 ## Capabilities and Constraints
